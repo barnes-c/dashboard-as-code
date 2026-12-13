@@ -1143,7 +1143,7 @@
                       },
                       {
                         "id": "custom.width",
-                        "value": 114
+                        "value": 104
                       }
                     ]
                   },
@@ -1156,7 +1156,7 @@
                     "properties": [
                       {
                         "id": "custom.width",
-                        "value": 79
+                        "value": 67
                       }
                     ]
                   },
@@ -1182,7 +1182,33 @@
                     "properties": [
                       {
                         "id": "custom.width",
-                        "value": 81
+                        "value": 60
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Duration",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 67
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Bans",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.width",
+                        "value": 50
                       }
                     ]
                   }
@@ -1192,6 +1218,12 @@
                 "cellHeight": "sm",
                 "showHeader": true,
                 "showRowNumbers": false,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "Duration"
+                  }
+                ],
                 "zebraStriping": false
               }
             },
