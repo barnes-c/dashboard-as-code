@@ -713,7 +713,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range])) or vector(0)",
+                        "expr": "sum(count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.msg}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range])) or vector(0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -793,7 +793,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "count(sum by (ip) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range]))) or vector(0)",
+                        "expr": "count(sum by (ip) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.msg}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range]))) or vector(0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -1034,7 +1034,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (ip, country, asn, scenario, duration) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range]))",
+                        "expr": "sum by (ip, country, asn, scenario, duration) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.msg}}\" | regexp `\\) (?P\u003cscenario\u003e\\S+) by ip (?P\u003cip\u003e\\S+) \\((?P\u003ccountry\u003e[^/]*)/(?P\u003casn\u003e[^)]*)\\) : (?P\u003cduration\u003e\\S+) ban on` [$__range]))",
                         "format": "table",
                         "queryType": "instant"
                       },
