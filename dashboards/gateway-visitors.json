@@ -972,6 +972,322 @@
         }
       ],
       "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 61
+      },
+      "id": 17,
+      "panels": [],
+      "title": "CrowdSec",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Ban decisions LAPI made in the time range (scenario alerts and AppSec). Independent of the Gateway/Clients variables.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 62
+      },
+      "id": 18,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P<scenario>\\S+) by ip (?P<ip>\\S+) \\((?P<country>[^/]*)/(?P<asn>[^)]*)\\) : (?P<duration>\\S+) ban on` [$__range])) or vector(0)",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "Bans",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Distinct IPs banned in the time range.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 8,
+        "y": 62
+      },
+      "id": 19,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "expr": "count(sum by (ip) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P<scenario>\\S+) by ip (?P<ip>\\S+) \\((?P<country>[^/]*)/(?P<asn>[^)]*)\\) : (?P<duration>\\S+) ban on` [$__range]))) or vector(0)",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "Banned IPs",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Requests the bouncer denied (`UAEX`): bans and WAF blocks. Also counts fail-closed denials while the bouncer is unreachable.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 16,
+        "y": 62
+      },
+      "id": 20,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"UAEX\" | json | response_flags=\"UAEX\" | gateway=~\"gateway/(${gateway:regex})\" [$__range])) or vector(0)",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "Blocked requests",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "One row per IP and reason. Click an IP to list its requests below.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "IP"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Requests from ${__value.raw}",
+                    "url": "/d/${__dashboard.uid}?${__url_time_range}&${gateway:queryparam}&${clients:queryparam}&var-ip=${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 66
+      },
+      "id": 21,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "expr": "sum by (ip, country, asn, scenario, duration) (count_over_time({namespace=\"crowdsec\", container=\"crowdsec-lapi\"} |= \" ban on \" | json | line_format \"{{.log}}\" | regexp `\\) (?P<scenario>\\S+) by ip (?P<ip>\\S+) \\((?P<country>[^/]*)/(?P<asn>[^)]*)\\) : (?P<duration>\\S+) ban on` [$__range]))",
+          "format": "table",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "Bans by IP",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "ip": 0,
+              "scenario": 1,
+              "country": 2,
+              "asn": 3,
+              "duration": 4
+            },
+            "renameByName": {
+              "Value": "Bans",
+              "Value #A": "Bans",
+              "ip": "IP",
+              "scenario": "Reason",
+              "country": "Country",
+              "asn": "ASN",
+              "duration": "Duration"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "desc": true,
+                "field": "Bans"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Requests the bouncer denied, with what they asked for.",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 66
+      },
+      "id": 22,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": false
+      },
+      "targets": [
+        {
+          "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"UAEX\" | json | response_flags=\"UAEX\" | gateway=~\"gateway/(${gateway:regex})\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`",
+          "refId": "A"
+        }
+      ],
+      "title": "Blocked requests",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Every request from the IP in the Client IP variable. Click an IP in Bans by IP, or type one.",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 75
+      },
+      "id": 23,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": false
+      },
+      "targets": [
+        {
+          "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" |= \"$ip\" | json | client_ip=\"$ip\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`",
+          "refId": "A"
+        }
+      ],
+      "title": "Requests from ${ip}",
+      "type": "logs"
     }
   ],
   "refresh": "1m",
@@ -1010,6 +1326,18 @@
         "options": [],
         "query": "External : .+,Everyone : .*",
         "type": "custom"
+      },
+      {
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 0,
+        "label": "Client IP",
+        "name": "ip",
+        "options": [],
+        "query": "",
+        "type": "textbox"
       }
     ]
   },
