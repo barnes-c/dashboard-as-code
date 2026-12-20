@@ -14,7 +14,7 @@ spec:
     intervalSeconds: 30
     target: folderless
   workflows:
-    - write
+    - branch
   webhook:
     disabled: true
 secure:
