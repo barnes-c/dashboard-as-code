@@ -2205,7 +2205,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "{job=\"talos-service\", node=~\"${node:regex}\", service=~\"${service:regex}\"} | json msg, error | line_format \"{{ .node }} {{ .service }}: {{ trim .msg }}{{ if .error }} ({{ .error }}){{ end }}\"",
+                        "expr": "{job=\"talos-service\", node=~\"${node:regex}\", service=~\"${service:regex}\"} | json msg, error | drop error=\"\" | line_format \"{{ .node }} {{ .service }}: {{ trim .msg }}{{ if .error }} ({{ .error }}){{ end }}\"",
                         "queryType": "range"
                       },
                       "version": "v0"
