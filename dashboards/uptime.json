@@ -232,7 +232,8 @@
               }
             },
             "version": "13.3.2"
-          }
+          },
+          "description": "Time for each LAN probe to complete, including DNS and TLS."
         }
       },
       "panel-12": {
@@ -579,7 +580,8 @@
               }
             },
             "version": "13.3.2"
-          }
+          },
+          "description": "Internet probes through Mullvad: share that succeeded over the selected range, and the latest status and latency."
         }
       },
       "panel-14": {
@@ -910,6 +912,256 @@
           }
         }
       },
+      "panel-18": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "sum by (service) (increase(coredns_dns_responses_total{rcode=\"SERVFAIL\"}[$__rate_interval]))",
+                        "legendFormat": "{{service}} SERVFAIL"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "sum(increase(blocky_error_total[$__rate_interval]))",
+                        "legendFormat": "blocky errors"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "SERVFAIL answers from CoreDNS (in-cluster) and k8s-gateway (LAN names), and Blocky internal errors.",
+          "id": 18,
+          "links": [],
+          "title": "DNS errors",
+          "vizConfig": {
+            "group": "timeseries",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 0,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 2,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  },
+                  "min": 0,
+                  "unit": "short"
+                },
+                "overrides": []
+              },
+              "options": {
+                "legend": {
+                  "calcs": [
+                    "mean",
+                    "max"
+                  ],
+                  "displayMode": "table",
+                  "placement": "right",
+                  "showLegend": true,
+                  "sortBy": "Mean",
+                  "sortDesc": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "desc"
+                }
+              }
+            },
+            "version": "13.3.2"
+          }
+        }
+      },
+      "panel-19": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "sum by (service) (rate(coredns_dns_requests_total[$__rate_interval]))",
+                        "legendFormat": "{{service}}"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "sum(rate(blocky_query_total[$__rate_interval]))",
+                        "legendFormat": "blocky"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Queries answered per second. Blocky serves the LAN and VPN, CoreDNS the pods.",
+          "id": 19,
+          "links": [],
+          "title": "DNS queries",
+          "vizConfig": {
+            "group": "timeseries",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 0,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 2,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  },
+                  "min": 0,
+                  "unit": "reqps"
+                },
+                "overrides": []
+              },
+              "options": {
+                "legend": {
+                  "calcs": [
+                    "mean",
+                    "max"
+                  ],
+                  "displayMode": "table",
+                  "placement": "right",
+                  "showLegend": true,
+                  "sortBy": "Mean",
+                  "sortDesc": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "desc"
+                }
+              }
+            },
+            "version": "13.3.2"
+          }
+        }
+      },
       "panel-2": {
         "kind": "Panel",
         "spec": {
@@ -928,7 +1180,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "count(probe_success{job=\"blackbox-external\", module=\"\"} == 0) or vector(0)",
+                        "expr": "count(probe_success{job=\"blackbox-external\", module!=\"http_mullvad_connected\"} == 0) or vector(0)",
                         "instant": true
                       },
                       "version": "v0"
@@ -1523,26 +1775,6 @@
                     },
                     "refId": "C"
                   }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "prometheus"
-                      },
-                      "group": "prometheus",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "expr": "min by (target) (label_join(probe_ssl_earliest_cert_expiry{job=\"blackbox\"} - time(), \"target\", \" \", \"instance\", \"module\")) / 86400",
-                        "format": "table",
-                        "instant": true
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "D"
-                  }
                 }
               ],
               "queryOptions": {},
@@ -1566,21 +1798,18 @@
                         "Time": true,
                         "Time 1": true,
                         "Time 2": true,
-                        "Time 3": true,
-                        "Time 4": true
+                        "Time 3": true
                       },
                       "indexByName": {
                         "Value #A": 1,
                         "Value #B": 2,
                         "Value #C": 3,
-                        "Value #D": 4,
                         "target": 0
                       },
                       "renameByName": {
                         "Value #A": "Uptime",
                         "Value #B": "HTTP status",
                         "Value #C": "Latency",
-                        "Value #D": "Cert expires in",
                         "target": "Target"
                       }
                     }
@@ -1706,48 +1935,6 @@
                         "value": 3
                       }
                     ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Cert expires in"
-                    },
-                    "properties": [
-                      {
-                        "id": "unit",
-                        "value": "d"
-                      },
-                      {
-                        "id": "decimals",
-                        "value": 1
-                      },
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "color-text"
-                        }
-                      },
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#d03b3b",
-                              "value": 0
-                            },
-                            {
-                              "color": "#fab219",
-                              "value": 1
-                            },
-                            {
-                              "color": "#0ca30c",
-                              "value": 2
-                            }
-                          ]
-                        }
-                      }
-                    ]
                   }
                 ]
               },
@@ -1758,7 +1945,8 @@
               }
             },
             "version": "13.3.2"
-          }
+          },
+          "description": "LAN probes: share that succeeded over the selected range, and the latest status and latency."
         }
       }
     },
@@ -2003,6 +2191,46 @@
                 }
               },
               "title": "Workloads"
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-18"
+                        },
+                        "height": 8,
+                        "width": 12,
+                        "x": 0,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-19"
+                        },
+                        "height": 8,
+                        "width": 12,
+                        "x": 12,
+                        "y": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              "title": "DNS"
             }
           }
         ]
