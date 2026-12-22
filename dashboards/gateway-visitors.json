@@ -48,7 +48,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range]))",
+                        "expr": "sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range]))",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -72,19 +72,6 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -129,7 +116,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | line_format `{{ .response_code }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
+                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | line_format `{{ .response_code }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
                       },
                       "version": "v0"
                     },
@@ -191,7 +178,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" | json | action=\"login_failed\" [$__range])) or vector(0)",
+                        "expr": "sum(count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" |= \"login\" | json | action=\"login_failed\" [$__range])) or vector(0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -279,7 +266,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" | json | action=\"login\" [$__range])) or vector(0)",
+                        "expr": "sum(count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" |= \"login\" | json | action=\"login\" [$__range])) or vector(0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -303,19 +290,6 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -360,7 +334,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "count(sum by (client_ip) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" | json | action=\"login_failed\" [$__range]))) or vector(0)",
+                        "expr": "count(sum by (client_ip) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" |= \"login\" | json | action=\"login_failed\" [$__range]))) or vector(0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -384,19 +358,6 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -441,7 +402,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (action) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" | json | action=~\"login|login_failed\" [$__auto]))",
+                        "expr": "sum by (action) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" |= \"login\" | json | action=~\"login|login_failed\" [$__auto]))",
                         "legendFormat": "{{action}}"
                       },
                       "version": "v0"
@@ -500,19 +461,6 @@
                     "thresholdsStyle": {
                       "mode": "off"
                     }
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
                   },
                   "unit": "short"
                 },
@@ -593,7 +541,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (client_ip, context_username, context_geo_country, context_asn_as_org) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" | json | action=\"login_failed\" [$__range]))",
+                        "expr": "sum by (client_ip, context_username, context_geo_country, context_asn_as_org) (count_over_time({namespace=\"authentik\", container=\"server\"} |= \"authentik.events.models\" |= \"login\" | json | action=\"login_failed\" [$__range]))",
                         "format": "table",
                         "queryType": "instant"
                       },
@@ -666,19 +614,6 @@
                       "reducers": []
                     },
                     "inspect": false
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
                   },
                   "unit": "short"
                 },
@@ -873,7 +808,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "count(sum by (client_ip) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range])))",
+                        "expr": "count(sum by (client_ip) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range])))",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -897,19 +832,6 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -1090,7 +1012,7 @@
               ]
             }
           },
-          "description": "One row per IP and reason. Click an IP to list its requests below.",
+          "description": "One row per IP and reason. Click an IP, then open Requests by IP below.",
           "id": 21,
           "links": [],
           "title": "Bans by IP",
@@ -1109,19 +1031,6 @@
                       "reducers": []
                     },
                     "inspect": false
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
                   },
                   "unit": "short"
                 },
@@ -1311,7 +1220,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" |= \"$ip\" | json | client_ip=\"$ip\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
+                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"$ip\" | json | client_ip=\"$ip\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
                       },
                       "version": "v0"
                     },
@@ -1323,7 +1232,7 @@
               "transformations": []
             }
           },
-          "description": "Every request from the IP in the Client IP variable. Click an IP in Bans by IP, or type one.",
+          "description": "Every request from the IP in the Client IP variable. Click an IP in Bans by IP, or type one. Collapsed so it only queries Loki when opened.",
           "id": 23,
           "links": [],
           "title": "Requests from ${ip}",
@@ -1355,6 +1264,76 @@
           }
         }
       },
+      "panel-24": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "(sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | response_flags != \"UAEX\" | response_code \u003e= 400 | response_code \u003c 500 [$__range])) or vector(0)) / (sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range])) \u003e 0)",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Share of requests answered with a 4xx, without the ones CrowdSec blocked. Those are counted in the CrowdSec row.",
+          "id": 24,
+          "links": [],
+          "title": "Client errors (4xx)",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "decimals": 1,
+                  "max": 1,
+                  "min": 0,
+                  "unit": "percentunit"
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "none",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.4.0"
+          }
+        }
+      },
       "panel-3": {
         "kind": "Panel",
         "spec": {
@@ -1373,7 +1352,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "count(sum by (geo_country_code) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
+                        "expr": "count(sum by (geo_country_code) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -1397,19 +1376,6 @@
               "fieldConfig": {
                 "defaults": {
                   "decimals": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -1454,7 +1420,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | response_code \u003e= 400 [$__range])) / sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range]))",
+                        "expr": "(sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | response_code \u003e= 500 [$__range])) or vector(0)) / (sum(count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__range])) \u003e 0)",
                         "queryType": "instant"
                       },
                       "version": "v0"
@@ -1467,32 +1433,19 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "Share of requests answered with a 5xx.",
           "id": 4,
           "links": [],
-          "title": "Error responses (4xx/5xx)",
+          "title": "Server errors (5xx)",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
                 "defaults": {
-                  "decimals": 1,
+                  "decimals": 2,
                   "max": 1,
                   "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "percentunit"
                 },
                 "overrides": []
@@ -1537,7 +1490,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (geo_country, geo_city, geo_lat, geo_lon) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range]))",
+                        "expr": "sum by (geo_country, geo_city, geo_lat, geo_lon) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range]))",
                         "format": "table",
                         "queryType": "instant"
                       },
@@ -1607,19 +1560,6 @@
                       "tooltip": false,
                       "viz": false
                     }
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
                   },
                   "unit": "short"
                 },
@@ -1706,7 +1646,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "topk(10, sum by (geo_country) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
+                        "expr": "topk(10, sum by (geo_country) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
                         "format": "table",
                         "queryType": "instant"
                       },
@@ -1787,19 +1727,6 @@
                       "mode": "off"
                     }
                   },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -1850,7 +1777,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "topk(20, sum by (client_ip, geo_country, geo_city) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
+                        "expr": "topk(20, sum by (client_ip, geo_country, geo_city) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat != \"\" [$__range])))",
                         "format": "table",
                         "queryType": "instant"
                       },
@@ -1922,19 +1849,6 @@
                     },
                     "inspect": false
                   },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -1968,7 +1882,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (authority) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__auto]))",
+                        "expr": "sum by (authority) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" [$__auto]))",
                         "legendFormat": "{{authority}}"
                       },
                       "version": "v0"
@@ -2028,19 +1942,6 @@
                       "mode": "off"
                     }
                   },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
-                  },
                   "unit": "short"
                 },
                 "overrides": []
@@ -2085,7 +1986,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (status) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"client_ip\" | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | label_format status=`{{ if eq .response_code \"0\" }}no response{{ else }}{{ substr 0 1 .response_code }}xx{{ end }}` [$__auto]))",
+                        "expr": "sum by (status) (count_over_time({namespace=\"kube-system\", container=\"cilium-envoy\"} |~ `\"gateway/(${gateway:regex})\"` | json | gateway=~\"gateway/(${gateway:regex})\" | user_agent !~ \"(Blackbox-Exporter|kube-probe|mcp-grafana).*\" | geo_lat=~\"$clients\" | label_format status=`{{ if eq .response_code \"0\" }}no response{{ else }}{{ substr 0 1 .response_code }}xx{{ end }}` [$__auto]))",
                         "legendFormat": "{{status}}"
                       },
                       "version": "v0"
@@ -2144,19 +2045,6 @@
                     "thresholdsStyle": {
                       "mode": "off"
                     }
-                  },
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "green",
-                        "value": 0
-                      },
-                      {
-                        "color": "red",
-                        "value": 80
-                      }
-                    ]
                   },
                   "unit": "short"
                 },
@@ -2293,7 +2181,7 @@
                           "name": "panel-1"
                         },
                         "height": 4,
-                        "width": 6,
+                        "width": 5,
                         "x": 0,
                         "y": 0
                       }
@@ -2306,8 +2194,8 @@
                           "name": "panel-2"
                         },
                         "height": 4,
-                        "width": 6,
-                        "x": 6,
+                        "width": 5,
+                        "x": 5,
                         "y": 0
                       }
                     },
@@ -2319,8 +2207,8 @@
                           "name": "panel-3"
                         },
                         "height": 4,
-                        "width": 6,
-                        "x": 12,
+                        "width": 4,
+                        "x": 10,
                         "y": 0
                       }
                     },
@@ -2332,8 +2220,21 @@
                           "name": "panel-4"
                         },
                         "height": 4,
-                        "width": 6,
-                        "x": 18,
+                        "width": 5,
+                        "x": 14,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-24"
+                        },
+                        "height": 4,
+                        "width": 5,
+                        "x": 19,
                         "y": 0
                       }
                     },
@@ -2572,7 +2473,21 @@
                         "x": 12,
                         "y": 4
                       }
-                    },
+                    }
+                  ]
+                }
+              },
+              "title": "CrowdSec"
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "collapse": true,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
                     {
                       "kind": "GridLayoutItem",
                       "spec": {
@@ -2583,13 +2498,13 @@
                         "height": 10,
                         "width": 24,
                         "x": 0,
-                        "y": 13
+                        "y": 0
                       }
                     }
                   ]
                 }
               },
-              "title": "CrowdSec"
+              "title": "Requests by IP"
             }
           }
         ]
@@ -2623,7 +2538,7 @@
       "gateway"
     ],
     "timeSettings": {
-      "autoRefresh": "1m",
+      "autoRefresh": "5m",
       "autoRefreshIntervals": [
         "5s",
         "10s",
