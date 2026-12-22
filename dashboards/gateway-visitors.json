@@ -1220,7 +1220,7 @@
                       "group": "loki",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= \"$ip\" | json | client_ip=\"$ip\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
+                        "expr": "{namespace=\"kube-system\", container=\"cilium-envoy\"} |= `\"client_ip\":\"$ip\"` | json | client_ip=\"$ip\" | line_format `{{ .response_code }} {{ .response_flags }}  {{ .method }} {{ .authority }}{{ .path }}  ·  {{ .client_ip }} {{ .geo_country_code }} {{ .geo_city }}  ·  {{ .user_agent }}`"
                       },
                       "version": "v0"
                     },
