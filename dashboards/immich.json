@@ -253,7 +253,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_bucket{}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p50"
                       },
@@ -273,7 +273,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_bucket{}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p95"
                       },
@@ -293,7 +293,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_bucket{}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p99"
                       },
@@ -455,7 +455,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.5, sum by (le, http_route) (increase(http_server_request_duration_bucket{http_route!=\"\"}[$__range]))) \u003e 0",
+                        "expr": "histogram_quantile(0.5, sum by (le, http_route) (increase(http_server_request_duration_bucket{namespace=\"immich\", http_route!=\"\"}[$__range]))) \u003e 0",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -477,7 +477,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.95, sum by (le, http_route) (increase(http_server_request_duration_bucket{http_route!=\"\"}[$__range]))) \u003e 0",
+                        "expr": "histogram_quantile(0.95, sum by (le, http_route) (increase(http_server_request_duration_bucket{namespace=\"immich\", http_route!=\"\"}[$__range]))) \u003e 0",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -499,7 +499,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.99, sum by (le, http_route) (increase(http_server_request_duration_bucket{http_route!=\"\"}[$__range]))) \u003e 0",
+                        "expr": "histogram_quantile(0.99, sum by (le, http_route) (increase(http_server_request_duration_bucket{namespace=\"immich\", http_route!=\"\"}[$__range]))) \u003e 0",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -521,7 +521,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{http_route!=\"\"}[$__range])) \u003e 0",
+                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{namespace=\"immich\", http_route!=\"\"}[$__range])) \u003e 0",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -696,7 +696,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_bucket{http_route=\"$route\"}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\", http_route=\"$route\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p50"
                       },
@@ -716,7 +716,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_bucket{http_route=\"$route\"}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\", http_route=\"$route\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p95"
                       },
@@ -736,7 +736,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_bucket{http_route=\"$route\"}[$__rate_interval])))",
+                        "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_bucket{namespace=\"immich\", http_route=\"$route\"}[$__rate_interval])))",
                         "format": "time_series",
                         "legendFormat": "p99"
                       },
@@ -898,7 +898,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (le) (increase(http_server_request_duration_bucket[$__rate_interval]))",
+                        "expr": "sum by (le) (increase(http_server_request_duration_bucket{namespace=\"immich\"}[$__rate_interval]))",
                         "format": "heatmap",
                         "legendFormat": "{{le}}"
                       },
@@ -1526,7 +1526,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (job_name) (increase(label_replace({__name__=~\"immich_jobs_.+_success_total\"}, \"job_name\", \"$1\", \"__name__\", \"immich_jobs_(.+)_success_total\")[$__range:5m]))",
+                        "expr": "sum by (job_name) (increase(label_replace({__name__=~\"immich_jobs_.+_success_total\"}, \"job_name\", \"$1\", \"__name__\", \"immich_jobs_(.+)_success_total\")[$__range:1h]))",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -1548,7 +1548,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (job_name) (increase(label_replace({__name__=~\"immich_jobs_.+_skipped_total\"}, \"job_name\", \"$1\", \"__name__\", \"immich_jobs_(.+)_skipped_total\")[$__range:5m]))",
+                        "expr": "sum by (job_name) (increase(label_replace({__name__=~\"immich_jobs_.+_skipped_total\"}, \"job_name\", \"$1\", \"__name__\", \"immich_jobs_(.+)_skipped_total\")[$__range:1h]))",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -1599,7 +1599,7 @@
               ]
             }
           },
-          "description": "Jobs finished over the selected range. Immich exports success and skipped counts only; failures are not exported.",
+          "description": "Jobs finished over the selected range, sampled hourly, so pick at least a few hours. A job only appears once it has run since Immich last restarted. Immich exports success and skipped counts only; failures are not exported.",
           "id": 20,
           "links": [],
           "title": "Jobs",
@@ -1829,7 +1829,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (class) (label_replace(rate(http_server_request_duration_count{http_response_status_code=~\"[45]..\"}[$__rate_interval]), \"class\", \"${1}xx\", \"http_response_status_code\", \"([45])..\"))",
+                        "expr": "sum by (class) (label_replace(rate(http_server_request_duration_count{namespace=\"immich\", http_response_status_code=~\"[45]..\"}[$__rate_interval]), \"class\", \"${1}xx\", \"http_response_status_code\", \"([45])..\"))",
                         "format": "time_series",
                         "legendFormat": "{{class}}"
                       },
@@ -1977,7 +1977,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{http_route!=\"\", http_response_status_code=~\"5..\"}[$__range]))",
+                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{namespace=\"immich\", http_route!=\"\", http_response_status_code=~\"5..\"}[$__range]))",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -1999,7 +1999,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{http_route!=\"\", http_response_status_code=~\"4..\"}[$__range]))",
+                        "expr": "sum by (http_route) (increase(http_server_request_duration_count{namespace=\"immich\", http_route!=\"\", http_response_status_code=~\"4..\"}[$__range]))",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -2819,7 +2819,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "topk(20, histogram_quantile(0.95, sum by (le, call) (increase(label_replace({__name__=~\"immich_.+_repository_.+_duration_bucket\"}, \"call\", \"$1\", \"__name__\", \"immich_(.+)_duration_bucket\")[$__range:15m])))) \u003e 0",
+                        "expr": "topk(20, histogram_quantile(0.95, sum by (le, call) (increase(label_replace({__name__=~\"immich_.+_repository_.+_duration_bucket\"}, \"call\", \"$1\", \"__name__\", \"immich_(.+)_duration_bucket\")[$__range:1h])))) \u003e 0",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -2841,7 +2841,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum by (call) (increase(label_replace({__name__=~\"immich_.+_repository_.+_duration_count\"}, \"call\", \"$1\", \"__name__\", \"immich_(.+)_duration_count\")[$__range:15m]))",
+                        "expr": "sum by (call) (increase(label_replace({__name__=~\"immich_.+_repository_.+_duration_count\"}, \"call\", \"$1\", \"__name__\", \"immich_(.+)_duration_count\")[$__range:1h]))",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "",
@@ -2911,7 +2911,7 @@
               ]
             }
           },
-          "description": "Immich's per-method repository timings (database, storage, media, jobs) over the selected range, top 20 by p95. Slow database calls show up here until a Postgres exporter exists.",
+          "description": "Immich's per-method repository timings (database, storage, media, jobs) over the selected range, top 20 by p95. Slow database calls show up here until a Postgres exporter exists. Sampled hourly, so pick at least a few hours.",
           "id": 30,
           "links": [],
           "title": "Slowest internal calls",
@@ -3045,11 +3045,11 @@
                       },
                       {
                         "color": "#fab219",
-                        "value": 500
+                        "value": 1000
                       },
                       {
                         "color": "#d03b3b",
-                        "value": 1000
+                        "value": 2500
                       }
                     ]
                   },
@@ -3097,7 +3097,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "histogram_quantile(0.95, sum by (le) (increase(http_server_request_duration_bucket[$__range])))",
+                        "expr": "histogram_quantile(0.95, sum by (le) (increase(http_server_request_duration_bucket{namespace=\"immich\"}[$__range])))",
                         "format": "time_series",
                         "instant": true,
                         "legendFormat": "",
@@ -3203,7 +3203,7 @@
           "description": "Average request rate over the selected range.",
           "id": 6,
           "links": [],
-          "title": "Requests / s",
+          "title": "Avg requests / s",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -3974,7 +3974,7 @@
       "sre"
     ],
     "timeSettings": {
-      "autoRefresh": "1m",
+      "autoRefresh": "5m",
       "autoRefreshIntervals": [
         "5s",
         "10s",
@@ -4003,7 +4003,7 @@
             "text": "/api/timeline/buckets",
             "value": "/api/timeline/buckets"
           },
-          "definition": "label_values(http_server_request_duration_count{http_route!=\"\"}, http_route)",
+          "definition": "label_values(http_server_request_duration_count{namespace=\"immich\", http_route!=\"\"}, http_route)",
           "hide": "dontHide",
           "includeAll": false,
           "label": "Route",
@@ -4017,7 +4017,7 @@
             "group": "prometheus",
             "kind": "DataQuery",
             "spec": {
-              "query": "label_values(http_server_request_duration_count{http_route!=\"\"}, http_route)",
+              "query": "label_values(http_server_request_duration_count{namespace=\"immich\", http_route!=\"\"}, http_route)",
               "refId": "route"
             },
             "version": "v0"
