@@ -2245,8 +2245,9 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "min(etcd_server_has_leader)",
-                        "instant": true
+                        "expr": "max by (node) (etcd_server_is_leader == 1) or on() label_replace(count(etcd_server_is_leader) * 0, \"node\", \"No leader\", \"\", \"\")",
+                        "instant": true,
+                        "legendFormat": "{{node}}"
                       },
                       "version": "v0"
                     },
@@ -2258,7 +2259,7 @@
               "transformations": []
             }
           },
-          "description": "Whether every member sees a leader.",
+          "description": "The member that is currently the etcd leader.",
           "id": 302,
           "links": [],
           "title": "Leader",
@@ -2271,19 +2272,6 @@
                   "color": {
                     "mode": "thresholds"
                   },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "text": "No leader"
-                        },
-                        "1": {
-                          "text": "OK"
-                        }
-                      },
-                      "type": "value"
-                    }
-                  ],
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -2311,7 +2299,7 @@
                   "fields": "",
                   "values": false
                 },
-                "textMode": "value"
+                "textMode": "name"
               }
             },
             "version": ""
