@@ -2846,7 +2846,7 @@
               ]
             }
           },
-          "description": "SMART values from Longhorn. pi5-cp-01's SSDs are missing because Longhorn can't see through md RAID: use `talosctl -n 192.168.1.11 get smart`.",
+          "description": "SMART values from Longhorn. pi5-cp-01's SSDs are missing because Longhorn can't see through md RAID; they have their own panel below.",
           "id": 72,
           "links": [],
           "title": "Disk health",
@@ -3100,6 +3100,464 @@
             "version": ""
           },
           "description": "Whether the kernel clock is NTP-synchronised on every node."
+        }
+      },
+      "panel-73": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"healthy\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"temperature\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"POR_Recovery_Count\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "C"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"CRC_Error_Count\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "D"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"Reallocated_Sector_Ct\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "E"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"Uncorrectable_Error_Cnt\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "F"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"Wear_Leveling_Count\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "G"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"Total_LBAs_Written\" | unwrap value [2h])) * 512",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "H"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "loki"
+                      },
+                      "group": "loki",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "max by (disk, serial) (last_over_time({namespace=\"monitoring\", container=\"disk-smart\"} | json | attribute=\"Power_On_Hours\" | unwrap value [2h]))",
+                        "format": "table",
+                        "queryType": "instant"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "I"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "merge",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {}
+                  }
+                },
+                {
+                  "group": "organize",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {
+                        "Time": true
+                      },
+                      "indexByName": {
+                        "disk": 0,
+                        "serial": 1,
+                        "Value #A": 2,
+                        "Value #B": 3,
+                        "Value #C": 4,
+                        "Value #D": 5,
+                        "Value #E": 6,
+                        "Value #F": 7,
+                        "Value #G": 8,
+                        "Value #H": 9,
+                        "Value #I": 10
+                      },
+                      "renameByName": {
+                        "disk": "Disk",
+                        "serial": "Serial",
+                        "Value #A": "Health",
+                        "Value #B": "Temperature",
+                        "Value #C": "Power losses",
+                        "Value #D": "SATA CRC errors",
+                        "Value #E": "Reallocated sectors",
+                        "Value #F": "Uncorrectable errors",
+                        "Value #G": "Erase cycles",
+                        "Value #H": "Written",
+                        "Value #I": "Power-on hours"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "SMART values Talos reads from the RAID members, logged every 30 minutes by the disk-smart CronJob. A power loss is one without a clean shutdown; the count covers the disk's whole life, so only an increase matters. Not affected by the node filter.",
+          "id": 73,
+          "links": [],
+          "title": "RAID SSDs (pi5-cp-01)",
+          "vizConfig": {
+            "group": "table",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "filterable": true,
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Health"
+                    },
+                    "properties": [
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "type": "value",
+                            "options": {
+                              "0": {
+                                "text": "FAILING"
+                              },
+                              "1": {
+                                "text": "OK"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#d03b3b",
+                              "value": 0
+                            },
+                            {
+                              "color": "#0ca30c",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Temperature"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "celsius"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "SATA CRC errors"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#0ca30c",
+                              "value": 0
+                            },
+                            {
+                              "color": "#d03b3b",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Reallocated sectors"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#0ca30c",
+                              "value": 0
+                            },
+                            {
+                              "color": "#d03b3b",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Uncorrectable errors"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#0ca30c",
+                              "value": 0
+                            },
+                            {
+                              "color": "#d03b3b",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Written"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "decbytes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "Disk"
+                  }
+                ]
+              }
+            },
+            "version": ""
+          }
         }
       }
     },
@@ -3442,6 +3900,19 @@
                         "width": 18,
                         "x": 6,
                         "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-73"
+                        },
+                        "height": 5,
+                        "width": 24,
+                        "x": 0,
+                        "y": 6
                       }
                     }
                   ]
