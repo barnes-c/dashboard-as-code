@@ -956,13 +956,32 @@
                     },
                     "refId": "B"
                   }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "expr": "sum by (response_code) (increase(blocky_response_total{response_code=~\"SERVFAIL|REFUSED\"}[$__rate_interval]))",
+                        "legendFormat": "blocky {{response_code}}"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "C"
+                  }
                 }
               ],
               "queryOptions": {},
               "transformations": []
             }
           },
-          "description": "SERVFAIL answers from CoreDNS (in-cluster) and k8s-gateway (LAN names), and Blocky internal errors.",
+          "description": "SERVFAIL answers from CoreDNS (in-cluster) and k8s-gateway (LAN names), failures Blocky passes on from its upstreams, and Blocky queries that got no answer.",
           "id": 18,
           "links": [],
           "title": "DNS errors",
