@@ -566,7 +566,7 @@
                       "group": "prometheus",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "100 * max(node_hwmon_pwm{node=~\"${node:regex}\"}) / 255"
+                        "expr": "100 * max(node_hwmon_pwm{node=~\"${node:regex}\", node!=\"pi5-cp-01\"} or 255 - node_hwmon_pwm{node=~\"${node:regex}\", node=\"pi5-cp-01\"}) / 255"
                       },
                       "version": "v0"
                     },
@@ -578,7 +578,7 @@
               "transformations": []
             }
           },
-          "description": "Highest PWM duty cycle among the selected nodes. pi4-wk-01 has no fan.",
+          "description": "Highest fan speed setting among the selected nodes. The fan line of pi5-cp-01 is inverted. pi4-wk-01 has no fan.",
           "id": 17,
           "links": [],
           "title": "Fan (max)",
